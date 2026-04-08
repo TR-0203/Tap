@@ -1,0 +1,16 @@
+# 多阶段构建 Dockerfile for server-rust
+FROM rust:1.75-slim as builder
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build --release
+
+# 运行阶段
+FROM debian:bookworm-slim
+
+WORKDIR /app
+COPY --from=builder /app/target/release/server-rust /app/server
+
+EXPOSE 8080
+CMD ["./server"]

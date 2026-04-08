@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  server-rust:
+    build:
+      context: ../../apps/server-rust
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/tr_factory
+      - RUST_LOG=info
+    depends_on:
+      - db
+    volumes:
+      - ../../apps/server-rust:/app
+      - /app/target
+
+  web-astro:
+    build:
+      context: ../../apps/web-astro
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../apps/web-astro:/app
+      - /app/node_modules
+    environment:
+      - PUBLIC_API_URL=http://localhost:8080
+
+  admin-react:
+    build:
+      context: ../../apps/admin-react
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ../../apps/admin-react:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8080
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=tr_factory
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

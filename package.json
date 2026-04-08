@@ -1,15 +1,24 @@
 {
-  "name": "tap-monorepo",
+  "name": "tr-factory",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev:backend": "cd apps/backend && cargo watch -x run",
-    "dev:web": "cd apps/web && pnpm dev",
+    "dev:server": "cd apps/server-rust && cargo watch -x run",
+    "dev:web": "cd apps/web-astro && pnpm dev",
+    "dev:admin": "cd apps/admin-react && pnpm dev",
+    "dev:app": "cd apps/app-taro && pnpm dev",
     "dev": "pnpm run -r dev",
-    "build:backend": "cd apps/backend && cargo build --release",
-    "build:web": "cd apps/web && pnpm build",
+    "build:server": "cd apps/server-rust && cargo build --release",
+    "build:web": "cd apps/web-astro && pnpm build",
+    "build:admin": "cd apps/admin-react && pnpm build",
+    "build:app": "cd apps/app-taro && pnpm build",
     "build": "pnpm run -r build",
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "gen:types": "cd packages/contract && pnpm generate"
   },
   "devDependencies": {
     "typescript": "^5.0.0",

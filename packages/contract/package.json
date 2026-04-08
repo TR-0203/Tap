@@ -1,0 +1,14 @@
+{
+  "name": "@tr-factory/contract",
+  "version": "1.0.0",
+  "description": "OpenAPI 契约定义 - 前后端类型生成源",
+  "private": true,
+  "scripts": {
+    "generate": "openapi-typescript schema.yaml --output types/generated.ts",
+    "validate": "swagger-cli validate schema.yaml"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^6.7.0",
+    "swagger-cli": "^4.0.0"
+  }
+}

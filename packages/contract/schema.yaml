@@ -1,0 +1,55 @@
+openapi: 3.0.0
+info:
+  title: TR-Factory API
+  version: 1.0.0
+  description: AI驱动的全栈应用工厂 API 契约
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Development server
+
+paths:
+  /health:
+    get:
+      summary: 健康检查
+      operationId: healthCheck
+      responses:
+        '200':
+          description: 服务正常运行
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+
+  # 示例模型 - AI 开发时参考此结构添加新业务模型
+  # User:
+  #   type: object
+  #   required:
+  #     - id
+  #     - email
+  #   properties:
+  #     id:
+  #       type: string
+  #       format: uuid
+  #     email:
+  #       type: string
+  #       format: email
+  #     name:
+  #       type: string

@@ -5,5 +5,8 @@ import react from '@astrojs/react';
 // https://astro.build/config
 export default defineConfig({
   integrations: [react()],
-  output: 'static',
+  output: 'server',
+  server: {
+    port: 3000,
+  },
 });
